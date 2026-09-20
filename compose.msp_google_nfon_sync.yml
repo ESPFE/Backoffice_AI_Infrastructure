@@ -3,11 +3,11 @@
 services:
   msp-automation:
     build:
-      context: /opt/Google_Nfon
-    container_name: google-nfon
+      context: /opt/Google_To_NFON_Contacts
+    container_name: google-to-nfon-contacts
     restart: unless-stopped
     networks:
       - internal
     volumes:
-      - /opt/MSP_Automation/.env:/app/.env:ro
-      - /opt/MSP_Automation/.env.local:/app/.env.local:ro
+      - /opt/Google_To_NFON_Contacts/.env:/app/.env:ro
+      - /opt/Google_To_NFON_Contacts/.env.local:/app/.env.local:ro
