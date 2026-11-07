@@ -1,0 +1,33 @@
+name: Deploy infrastructure
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-infrastructure
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, backoffice]
+    env:
+      INFRA_DIR: /opt/Docker_Infrastructure
+    steps:
+      - name: Update checkout on server
+        run: |
+          git -C $INFRA_DIR fetch origin main
+          git -C $INFRA_DIR checkout main
+          git -C $INFRA_DIR merge --ff-only origin/main
+
+      - name: Validate compose config
+        run: docker compose -f $INFRA_DIR/compose.yml config -q
+
+      - name: Apply
+        working-directory: /opt/Docker_Infrastructure
+        run: docker compose up -d --remove-orphans
+
+      - name: Show status
+        working-directory: /opt/Docker_Infrastructure
+        run: docker compose ps

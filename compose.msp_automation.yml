@@ -2,8 +2,7 @@
 ## DO NOT USE THIS, UNLESS YOU KNOW WHAT YOU ARE DOING AND WHAT THIS IS FOR
 services:
   msp-automation:
-    build:
-      context: /opt/MSP_Automation
+    image: msp-automation:latest
     container_name: msp-automation
     restart: unless-stopped
     networks:
