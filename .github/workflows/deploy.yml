@@ -2,7 +2,7 @@ name: Deploy infrastructure
 
 on:
   push:
-    branches: [deploy]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -17,9 +17,9 @@ jobs:
     steps:
       - name: Update checkout on server
         run: |
-          git -C $INFRA_DIR fetch origin deploy
-          git -C $INFRA_DIR checkout deploy
-          git -C $INFRA_DIR merge --ff-only origin/deploy
+          git -C $INFRA_DIR fetch origin main
+          git -C $INFRA_DIR checkout main
+          git -C $INFRA_DIR merge --ff-only origin/main
 
       - name: Validate compose config
         run: docker compose -f $INFRA_DIR/compose.yml config -q
