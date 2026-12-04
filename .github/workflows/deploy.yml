@@ -15,6 +15,8 @@ jobs:
     env:
       INFRA_DIR: /opt/Docker_Infrastructure
     steps:
+      - uses: actions/checkout@v4
+
       - name: Update checkout on server
         run: |
           git -C $INFRA_DIR fetch origin main
