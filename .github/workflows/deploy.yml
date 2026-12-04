@@ -17,15 +17,15 @@ jobs:
     steps:
       - name: Update checkout on server
         run: |
-          git -C $INFRA_DIR fetch origin main
-          git -C $INFRA_DIR checkout main
-          git -C $INFRA_DIR merge --ff-only origin/main
+          git -C $INFRA_DIR fetch origin deploy
+          git -C $INFRA_DIR checkout deploy
+          git -C $INFRA_DIR merge --ff-only origin/deploy
 
       - name: Validate compose config
         run: docker compose -f $INFRA_DIR/compose.yml config -q
 
       - name: Apply
-        working-directory: /opt/Docker_Infrastructure
+        working-directory: $INFRA_DIR
         run: docker compose up -d --remove-orphans
 
       - name: Show status
