@@ -1,0 +1,87 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - dev
+  release:
+    types: [published]
+
+jobs:
+  deploy-dev:
+    name: Deploy to Dev
+    runs-on: [self-hosted, dev]
+    if: github.ref == 'refs/heads/dev'
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      
+      - name: Pull Latest Code
+        run: |
+          cd /home/deploy/repos/Backoffice_AI_Infrastructure || mkdir -p /home/deploy/repos
+          if [ -d "/home/deploy/repos/Backoffice_AI_Infrastructure/.git" ]; then
+            cd /home/deploy/repos/Backoffice_AI_Infrastructure
+            git fetch origin dev
+            git checkout dev
+            git reset --hard origin/dev
+          else
+            cd /home/deploy/repos
+            git clone --branch dev https://github.com/ESPFE/Backoffice_AI_Infrastructure.git
+          fi
+      
+      - name: Load Environment & Deploy
+        run: |
+          cd /home/deploy/repos/Backoffice_AI_Infrastructure
+          [ -f .env ] && export $(cat .env | grep -v '#' | xargs)
+          docker-compose pull
+          docker-compose up -d
+      
+      - name: Verify Services
+        run: |
+          cd /home/deploy/repos/Backoffice_AI_Infrastructure
+          docker-compose ps
+      
+      - name: Notify Success
+        if: success()
+        run: echo "✅ Dev deployment successful"
+
+  deploy-prod:
+    name: Deploy to Production
+    runs-on: [self-hosted, prod]
+    if: github.event_name == 'release'
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      
+      - name: Pull Latest Code (Main Branch)
+        run: |
+          cd /home/deploy/repos/Backoffice_AI_Infrastructure || mkdir -p /home/deploy/repos
+          if [ -d "/home/deploy/repos/Backoffice_AI_Infrastructure/.git" ]; then
+            cd /home/deploy/repos/Backoffice_AI_Infrastructure
+            git fetch origin main
+            git checkout main
+            git reset --hard origin/main
+          else
+            cd /home/deploy/repos
+            git clone --branch main https://github.com/ESPFE/Backoffice_AI_Infrastructure.git
+          fi
+      
+      - name: Load Environment & Deploy
+        run: |
+          cd /home/deploy/repos/Backoffice_AI_Infrastructure
+          [ -f .env ] && export $(cat .env | grep -v '#' | xargs)
+          docker-compose pull
+          docker-compose up -d
+      
+      - name: Verify Services
+        run: |
+          cd /home/deploy/repos/Backoffice_AI_Infrastructure
+          docker-compose ps
+      
+      - name: Notify Success
+        if: success()
+        run: echo "✅ Prod deployment successful"
