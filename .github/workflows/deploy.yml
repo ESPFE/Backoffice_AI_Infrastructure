@@ -6,12 +6,22 @@ on:
       - dev
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - prod
 
 jobs:
   deploy-dev:
     name: Deploy to Dev
     runs-on: [self-hosted, dev]
-    if: github.ref == 'refs/heads/dev'
+    if: github.ref == 'refs/heads/dev' || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'dev')
     
     steps:
       - uses: actions/checkout@v4
@@ -50,7 +60,7 @@ jobs:
   deploy-prod:
     name: Deploy to Production
     runs-on: [self-hosted, prod]
-    if: github.event_name == 'release'
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'prod')
     
     steps:
       - uses: actions/checkout@v4
