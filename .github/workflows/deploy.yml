@@ -28,7 +28,7 @@ jobs:
             git reset --hard origin/dev
           else
             cd /opt
-            git clone --branch dev https://github.com/ESPFE/Backoffice_AI_Infrastructure.git
+            git clone --branch dev git@github.com:ESPFE/Backoffice_AI_Infrastructure.git
           fi
       
       - name: Load Environment & Deploy
@@ -67,7 +67,7 @@ jobs:
             git reset --hard origin/main
           else
             cd /opt
-            git clone --branch main https://github.com/ESPFE/Backoffice_AI_Infrastructure.git
+            git clone --branch main git@github.com:ESPFE/Backoffice_AI_Infrastructure.git
           fi
       
       - name: Load Environment & Deploy
