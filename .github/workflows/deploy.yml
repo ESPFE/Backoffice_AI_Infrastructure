@@ -46,7 +46,6 @@ jobs:
           cd /opt/Backoffice_AI_Infrastructure
           [ -f .env ] && export $(cat .env | grep -v '#' | xargs)
           docker compose -f compose.yml -f compose.msp_automation.yml build
-          docker compose -f compose.yml -f compose.msp_automation.yml pull
           docker compose -f compose.yml -f compose.msp_automation.yml up -d
       
       - name: Verify Services
@@ -86,7 +85,6 @@ jobs:
           cd /opt/Backoffice_AI_Infrastructure
           [ -f .env ] && export $(cat .env | grep -v '#' | xargs)
           docker compose -f compose.yml -f compose.msp_automation.yml build
-          docker compose -f compose.yml -f compose.msp_automation.yml pull
           docker compose -f compose.yml -f compose.msp_automation.yml up -d
       
       - name: Verify Services
