@@ -2,7 +2,7 @@ tls:
   stores:
     default:
       defaultCertificate:
-        certFile: /certs/k
+        certFile: /certs/cert.fullchain.pem
         keyFile:  /certs/cert.key.pem
 
   certificates:
