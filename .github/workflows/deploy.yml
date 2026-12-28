@@ -28,7 +28,7 @@ jobs:
         with:
           ref: dev
       
-      - name: Pull Latest Code
+      - name: Pull Latest Backoffice_AI_Infrastructure Code
         run: |
           cd /opt/Backoffice_AI_Infrastructure || mkdir -p /opt/Backoffice_AI_Infrastructure
           if [ -d "/opt/Backoffice_AI_Infrastructure/.git" ]; then
@@ -41,11 +41,26 @@ jobs:
             git clone --branch dev git@github.com:ESPFE/Backoffice_AI_Infrastructure.git
           fi
       
+      - name: Pull Latest MSP_Automation Code
+        run: |
+          cd /opt/MSP_Automation || mkdir -p /opt/MSP_Automation
+          if [ -d "/opt/MSP_Automation/.git" ]; then
+            cd /opt/MSP_Automation
+            git fetch origin dev
+            git checkout dev
+            git reset --hard origin/dev
+          else
+            cd /opt
+            git clone --branch dev git@github.com:ESPFE/MSP_Automation.git
+          fi
+      
       - name: Load Environment & Deploy
         run: |
           cd /opt/Backoffice_AI_Infrastructure
           [ -f .env ] && export $(cat .env | grep -v '#' | xargs)
-          docker compose -f compose.yml -f compose.msp_automation.yml up --build -d
+          docker compose -f compose.yml -f compose.msp_automation.yml build
+          docker compose -f compose.yml -f compose.msp_automation.yml pull --ignore-pull-failures
+          docker compose -f compose.yml -f compose.msp_automation.yml up -d
       
       - name: Verify Services
         run: |
@@ -66,7 +81,7 @@ jobs:
         with:
           ref: main
       
-      - name: Pull Latest Code (Main Branch)
+      - name: Pull Latest Backoffice_AI_Infrastructure Code
         run: |
           cd /opt/Backoffice_AI_Infrastructure || mkdir -p /opt/Backoffice_AI_Infrastructure
           if [ -d "/opt/Backoffice_AI_Infrastructure/.git" ]; then
@@ -79,11 +94,26 @@ jobs:
             git clone --branch main git@github.com:ESPFE/Backoffice_AI_Infrastructure.git
           fi
       
+      - name: Pull Latest MSP_Automation Code
+        run: |
+          cd /opt/MSP_Automation || mkdir -p /opt/MSP_Automation
+          if [ -d "/opt/MSP_Automation/.git" ]; then
+            cd /opt/MSP_Automation
+            git fetch origin main
+            git checkout main
+            git reset --hard origin/main
+          else
+            cd /opt
+            git clone --branch main git@github.com:ESPFE/MSP_Automation.git
+          fi
+      
       - name: Load Environment & Deploy
         run: |
           cd /opt/Backoffice_AI_Infrastructure
           [ -f .env ] && export $(cat .env | grep -v '#' | xargs)
-          docker compose -f compose.yml -f compose.msp_automation.yml up --build -d
+          docker compose -f compose.yml -f compose.msp_automation.yml build
+          docker compose -f compose.yml -f compose.msp_automation.yml pull --ignore-pull-failures
+          docker compose -f compose.yml -f compose.msp_automation.yml up -d
       
       - name: Verify Services
         run: |
